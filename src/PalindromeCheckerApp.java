@@ -1,58 +1,33 @@
-class Node {
-    char data;
-    Node next;
-    Node(char data) { this.data = data; }
-}
-
 public class PalindromeCheckerApp {
     public static void main(String[] args) {
         String str = "level";
-        if (str == null || str.length() == 0) return;
-
-        // 1. Convert string to Singly Linked List
-        Node head = new Node(str.charAt(0));
-        Node current = head;
-        for (int i = 1; i < str.length(); i++) {
-            current.next = new Node(str.charAt(i));
-            current = current.next;
-        }
-
-        // 2. Find middle using Fast and Slow pointers
-        Node slow = head, fast = head;
-        while (fast != null && fast.next != null) {
-            slow = slow.next;
-            fast = fast.next.next;
-        }
-
-        // 3. Reverse the second half
-        Node secondHalf = reverse(slow);
-        Node firstHalf = head;
-
-        // 4. Compare halves
-        boolean isPalindrome = true;
-        Node tempSecond = secondHalf;
-        while (tempSecond != null) {
-            if (firstHalf.data != tempSecond.data) {
-                isPalindrome = false;
-                break;
-            }
-            firstHalf = firstHalf.next;
-            tempSecond = tempSecond.next;
-        }
+        
+        // Logical check using Recursion
+        boolean isPalindrome = checkRecursively(str, 0, str.length() - 1);
 
         System.out.println("Input: " + str);
-        System.out.println("Is Palindrome (Linked List)? " + isPalindrome);
+        System.out.println("Is Palindrome (Recursion)? " + isPalindrome);
     }
 
-    // Helper method for In-Place Reversal
-    private static Node reverse(Node head) {
-        Node prev = null, current = head, next = null;
-        while (current != null) {
-            next = current.next;
-            current.next = prev;
-            prev = current;
-            current = next;
+    /**
+     * Recursive method to check palindrome
+     * @param s The string to check
+     * @param left Starting index
+     * @param right Ending index
+     * @return true if palindrome, false otherwise
+     */
+    public static boolean checkRecursively(String s, int left, int right) {
+        // Base Condition 1: If indices cross or meet, it's a palindrome
+        if (left >= right) {
+            return true;
         }
-        return prev;
+
+        // Base Condition 2: If characters don't match, it's NOT a palindrome
+        if (s.charAt(left) != s.charAt(right)) {
+            return false;
+        }
+
+        // Recursive Call: Shrink the problem by moving pointers inward
+        return checkRecursively(s, left + 1, right - 1);
     }
 }
