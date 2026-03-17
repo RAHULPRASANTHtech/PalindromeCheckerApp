@@ -1,36 +1,34 @@
-import java.util.LinkedList;
-import java.util.Queue;
-import java.util.Stack;
+import java.util.ArrayDeque;
+import java.util.Deque;
 
 public class PalindromeCheckerApp {
     public static void main(String[] args) {
         String str = "level";
         
-        // Data Structure 1: Queue (FIFO - First In First Out)
-        Queue<Character> queue = new LinkedList<>();
-        
-        // Data Structure 2: Stack (LIFO - Last In First Out)
-        Stack<Character> stack = new Stack<>();
+        // Data Structure: Deque (Double Ended Queue)
+        // Allows adding/removing from both ends
+        Deque<Character> deque = new ArrayDeque<>();
 
-        // Enqueue and Push characters
+        // Insert characters into the deque
         for (int i = 0; i < str.length(); i++) {
-            char ch = str.charAt(i);
-            queue.add(ch);  // Enqueue
-            stack.push(ch); // Push
+            deque.addLast(str.charAt(i));
         }
 
         boolean isPalindrome = true;
 
-        // Logical Comparison: Compare dequeue vs pop
-        while (!queue.isEmpty()) {
-            // Queue returns first added ('l'), Stack returns last added ('l')
-            if (!queue.remove().equals(stack.pop())) {
+        // Optimization: Compare until empty or only one element left
+        while (deque.size() > 1) {
+            // Remove from first and last and compare
+            char first = deque.removeFirst();
+            char last = deque.removeLast();
+
+            if (first != last) {
                 isPalindrome = false;
                 break;
             }
         }
 
         System.out.println("Input: " + str);
-        System.out.println("Is Palindrome (Queue + Stack)? " + isPalindrome);
+        System.out.println("Is Palindrome (Deque)? " + isPalindrome);
     }
 }
