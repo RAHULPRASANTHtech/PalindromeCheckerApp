@@ -1,34 +1,58 @@
-import java.util.ArrayDeque;
-import java.util.Deque;
+class Node {
+    char data;
+    Node next;
+    Node(char data) { this.data = data; }
+}
 
 public class PalindromeCheckerApp {
     public static void main(String[] args) {
         String str = "level";
-        
-        // Data Structure: Deque (Double Ended Queue)
-        // Allows adding/removing from both ends
-        Deque<Character> deque = new ArrayDeque<>();
+        if (str == null || str.length() == 0) return;
 
-        // Insert characters into the deque
-        for (int i = 0; i < str.length(); i++) {
-            deque.addLast(str.charAt(i));
+        // 1. Convert string to Singly Linked List
+        Node head = new Node(str.charAt(0));
+        Node current = head;
+        for (int i = 1; i < str.length(); i++) {
+            current.next = new Node(str.charAt(i));
+            current = current.next;
         }
 
+        // 2. Find middle using Fast and Slow pointers
+        Node slow = head, fast = head;
+        while (fast != null && fast.next != null) {
+            slow = slow.next;
+            fast = fast.next.next;
+        }
+
+        // 3. Reverse the second half
+        Node secondHalf = reverse(slow);
+        Node firstHalf = head;
+
+        // 4. Compare halves
         boolean isPalindrome = true;
-
-        // Optimization: Compare until empty or only one element left
-        while (deque.size() > 1) {
-            // Remove from first and last and compare
-            char first = deque.removeFirst();
-            char last = deque.removeLast();
-
-            if (first != last) {
+        Node tempSecond = secondHalf;
+        while (tempSecond != null) {
+            if (firstHalf.data != tempSecond.data) {
                 isPalindrome = false;
                 break;
             }
+            firstHalf = firstHalf.next;
+            tempSecond = tempSecond.next;
         }
 
         System.out.println("Input: " + str);
-        System.out.println("Is Palindrome (Deque)? " + isPalindrome);
+        System.out.println("Is Palindrome (Linked List)? " + isPalindrome);
+    }
+
+    // Helper method for In-Place Reversal
+    private static Node reverse(Node head) {
+        Node prev = null, current = head, next = null;
+        while (current != null) {
+            next = current.next;
+            current.next = prev;
+            prev = current;
+            current = next;
+        }
+        return prev;
     }
 }
