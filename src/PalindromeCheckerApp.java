@@ -1,62 +1,56 @@
 import java.util.*;
 
-// 1. Define the Strategy Interface
-interface PalindromeStrategy {
-    boolean isValid(String str);
-}
+public class PalindromeCheckerApp {
+    public static void main(String[] args) {
+        String str = "racecar"; // For better results, try a much longer string
+        
+        System.out.println("Performance Comparison (in Nanoseconds)");
+        System.out.println("---------------------------------------");
 
-// 2. Implement StackStrategy
-class StackStrategy implements PalindromeStrategy {
-    @Override
-    public boolean isValid(String str) {
-        Stack<Character> stack = new Stack<>();
-        for (char ch : str.toCharArray()) stack.push(ch);
-        
-        StringBuilder reversed = new StringBuilder();
-        while (!stack.isEmpty()) reversed.append(stack.pop());
-        
-        return str.equalsIgnoreCase(reversed.toString());
+        // 1. Benchmark: Two-Pointer Approach (UC4)
+        long start = System.nanoTime();
+        checkTwoPointer(str);
+        long end = System.nanoTime();
+        System.out.println("Two-Pointer Approach: " + (end - start) + " ns");
+
+        // 2. Benchmark: Stack-Based Approach (UC5)
+        start = System.nanoTime();
+        checkStack(str);
+        end = System.nanoTime();
+        System.out.println("Stack-Based Approach: " + (end - start) + " ns");
+
+        // 3. Benchmark: Deque-Based Approach (UC7)
+        start = System.nanoTime();
+        checkDeque(str);
+        end = System.nanoTime();
+        System.out.println("Deque-Based Approach: " + (end - start) + " ns");
     }
-}
 
-// 3. Implement DequeStrategy
-class DequeStrategy implements PalindromeStrategy {
-    @Override
-    public boolean isValid(String str) {
-        Deque<Character> deque = new LinkedList<>();
-        for (char ch : str.toCharArray()) deque.addLast(ch);
-        
-        while (deque.size() > 1) {
-            if (!deque.removeFirst().equals(deque.removeLast())) return false;
+    // Logic for Two-Pointer
+    public static boolean checkTwoPointer(String s) {
+        int left = 0, right = s.length() - 1;
+        while (left < right) {
+            if (s.charAt(left++) != s.charAt(right--)) return false;
         }
         return true;
     }
-}
 
-// 4. Context Class: The "Checker" that uses a strategy
-class PalindromeContext {
-    private PalindromeStrategy strategy;
-
-    public void setStrategy(PalindromeStrategy strategy) {
-        this.strategy = strategy;
+    // Logic for Stack
+    public static boolean checkStack(String s) {
+        Stack<Character> stack = new Stack<>();
+        for (char ch : s.toCharArray()) stack.push(ch);
+        StringBuilder rev = new StringBuilder();
+        while (!stack.isEmpty()) rev.append(stack.pop());
+        return s.equals(rev.toString());
     }
 
-    public boolean executeStrategy(String str) {
-        return strategy.isValid(str);
-    }
-}
-
-public class PalindromeCheckerApp {
-    public static void main(String[] args) {
-        PalindromeContext context = new PalindromeContext();
-        String input = "radar";
-
-        // Use Stack Strategy at runtime
-        context.setStrategy(new StackStrategy());
-        System.out.println("Using Stack Strategy: " + context.executeStrategy(input));
-
-        // Switch to Deque Strategy at runtime
-        context.setStrategy(new DequeStrategy());
-        System.out.println("Using Deque Strategy: " + context.executeStrategy(input));
+    // Logic for Deque
+    public static boolean checkDeque(String s) {
+        Deque<Character> deque = new ArrayDeque<>();
+        for (char ch : s.toCharArray()) deque.addLast(ch);
+        while (deque.size() > 1) {
+            if (deque.removeFirst() != deque.removeLast()) return false;
+        }
+        return true;
     }
 }
