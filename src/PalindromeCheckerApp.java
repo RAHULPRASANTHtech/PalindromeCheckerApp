@@ -1,27 +1,40 @@
-public class PalindromeCheckerApp {
-    public static void main(String[] args) {
-        String str = "A man a plan a canal Panama";
+// Logic is encapsulated in this service class
+class PalindromeService {
+    
+    /**
+     * Single Responsibility: This method only cares about checking palindromes.
+     * It uses a simple two-pointer approach internally.
+     */
+    public boolean checkPalindrome(String str) {
+        if (str == null) return false;
         
-        // Step 1: Normalize string (String Pre-processing)
-        // regex [^a-zA-Z0-9] means "anything that is NOT a letter or a number"
-        String normalizedStr = str.replaceAll("[^a-zA-Z0-9]", "").toLowerCase();
-
-        // Step 2: Apply Palindrome Logic (Two-Pointer approach)
-        boolean isPalindrome = true;
+        // Internal data handling
+        String cleanStr = str.replaceAll("[^a-zA-Z0-9]", "").toLowerCase();
         int left = 0;
-        int right = normalizedStr.length() - 1;
+        int right = cleanStr.length() - 1;
 
         while (left < right) {
-            if (normalizedStr.charAt(left) != normalizedStr.charAt(right)) {
-                isPalindrome = false;
-                break;
+            if (cleanStr.charAt(left) != cleanStr.charAt(right)) {
+                return false;
             }
             left++;
             right--;
         }
+        return true;
+    }
+}
 
-        System.out.println("Original: " + str);
-        System.out.println("Normalized: " + normalizedStr);
-        System.out.println("Is Palindrome? " + isPalindrome);
+public class PalindromeCheckerApp {
+    public static void main(String[] args) {
+        // Create an instance of the service
+        PalindromeService service = new PalindromeService();
+
+        String testInput = "Racecar";
+        
+        // Call the exposed method
+        boolean result = service.checkPalindrome(testInput);
+
+        System.out.println("Input: " + testInput);
+        System.out.println("Is Palindrome? " + result);
     }
 }
