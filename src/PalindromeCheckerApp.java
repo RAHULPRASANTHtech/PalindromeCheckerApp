@@ -1,33 +1,27 @@
 public class PalindromeCheckerApp {
     public static void main(String[] args) {
-        String str = "level";
+        String str = "A man a plan a canal Panama";
         
-        // Logical check using Recursion
-        boolean isPalindrome = checkRecursively(str, 0, str.length() - 1);
+        // Step 1: Normalize string (String Pre-processing)
+        // regex [^a-zA-Z0-9] means "anything that is NOT a letter or a number"
+        String normalizedStr = str.replaceAll("[^a-zA-Z0-9]", "").toLowerCase();
 
-        System.out.println("Input: " + str);
-        System.out.println("Is Palindrome (Recursion)? " + isPalindrome);
-    }
+        // Step 2: Apply Palindrome Logic (Two-Pointer approach)
+        boolean isPalindrome = true;
+        int left = 0;
+        int right = normalizedStr.length() - 1;
 
-    /**
-     * Recursive method to check palindrome
-     * @param s The string to check
-     * @param left Starting index
-     * @param right Ending index
-     * @return true if palindrome, false otherwise
-     */
-    public static boolean checkRecursively(String s, int left, int right) {
-        // Base Condition 1: If indices cross or meet, it's a palindrome
-        if (left >= right) {
-            return true;
+        while (left < right) {
+            if (normalizedStr.charAt(left) != normalizedStr.charAt(right)) {
+                isPalindrome = false;
+                break;
+            }
+            left++;
+            right--;
         }
 
-        // Base Condition 2: If characters don't match, it's NOT a palindrome
-        if (s.charAt(left) != s.charAt(right)) {
-            return false;
-        }
-
-        // Recursive Call: Shrink the problem by moving pointers inward
-        return checkRecursively(s, left + 1, right - 1);
+        System.out.println("Original: " + str);
+        System.out.println("Normalized: " + normalizedStr);
+        System.out.println("Is Palindrome? " + isPalindrome);
     }
 }
